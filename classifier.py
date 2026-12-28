@@ -61,13 +61,16 @@ def main(CONFIG):
     ]
 
     # Create the models on the fly
+    classifiers = {
+        'LR': linear_model.LogisticRegression,
+        'GBC': ensemble.GradientBoostingClassifier,
+        'RFC': ensemble.RandomForestClassifier,
+        'ETC': ensemble.ExtraTreesClassifier,
+    }
     models = []
     for item in selected_models:
         model_id, dataset = item.split(':')
-        model = {'LR': linear_model.LogisticRegression,
-                 'GBC': ensemble.GradientBoostingClassifier,
-                 'RFC': ensemble.RandomForestClassifier,
-                 'ETC': ensemble.ExtraTreesClassifier}[model_id]()
+        model = classifiers[model_id]()
         model.set_params(random_state=SEED)
         models.append((model, dataset))
 
